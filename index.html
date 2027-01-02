@@ -1208,7 +1208,7 @@ function getBookLinks(passage) {
 
 let activeTab = sessionStorage.getItem("ntTab") || "all";
 if (activeTab !== "all" && !SEC_MAP[activeTab]) activeTab = "all";
-let unreadOnly = sessionStorage.getItem("ntUnread") === "1";
+let unreadOnly = localStorage.getItem("ntUnread") === "1";
 
 function isDone(n) {
   return localStorage.getItem("nt" + n) === "1";
@@ -1305,7 +1305,7 @@ function render() {
   unreadBtn.className = "toggle-btn" + (unreadOnly ? " active" : "");
   unreadBtn.onclick = () => {
     unreadOnly = !unreadOnly;
-    sessionStorage.setItem("ntUnread", unreadOnly ? "1" : "0");
+    localStorage.setItem("ntUnread", unreadOnly ? "1" : "0");
     render();
   };
 
